@@ -1,65 +1,75 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Das Haus verliert</title>
-<meta name="claude:search" content="Das Haus verliert is a German companion app prototype for people who want to stop gambling and one person they trust. A person rides out an urge for 15 minutes, hears a message they recorded after a loss, logs bets they did not place, and an illustrated casino falls apart piece by piece. Yellow, black and red poster look. Also: quit gambling tracker, urge timer, support for relatives. Not therapy.">
+<meta name="claude:search" content="Das Haus verliert is a German companion app prototype for people who want to stop gambling and one person they trust. A person rides out an urge for 15 minutes, hears a message they recorded after a loss and logs bets they did not place, while a detailed 3D model casino on a yellow studio ground collapses piece by piece. Also: quit gambling tracker, urge timer, support for relatives. Not therapy.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap">
 <style>
-:root{color-scheme:light dark;--yel:#ffd02e;--red:#c9151f;--blk:#171211;--bg:light-dark(#fff,#171211);--ink:light-dark(#171211,#fff6dc);--soft:light-dark(#5d5450,#c9bda9);--card:light-dark(#fff3c9,#2b2320);--line:light-dark(#d9c98f,#5a4c42);--link:light-dark(#a80f18,#ffd02e)}
+:root{color-scheme:light dark;--yel:#ffd02e;--red:#c4141d;--blk:#1a1412;--bg:light-dark(#fff,#1a1412);--ink:light-dark(#1a1412,#fff8e6);--soft:light-dark(#655b55,#c4b8aa);--card:light-dark(#f6f3ef,#2a221f);--line:light-dark(#e3dcd4,#443934);--link:light-dark(#a80f18,#ffd02e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1,h2,h3,.big{font-weight:850;font-stretch:80%;line-height:1.05;text-wrap:balance}h2{font-size:32px}h3{font-size:22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:760;font-stretch:92%;line-height:1.12;text-wrap:balance;letter-spacing:-.012em}
+h1{font-size:clamp(32px,8.6vw,48px)}h2{font-size:25px}h3{font-size:19px}
 a{color:var(--link)}.soft{color:var(--soft)}.small{font-size:15px}
-button,.btn{font:700 17px/1.2 Archivo,sans-serif;min-height:50px;padding:12px 18px;border:0;border-radius:8px;cursor:pointer;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
-.red{background:var(--red);color:#fff}.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}button:disabled{opacity:.5}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-header{background:var(--blk);color:#fff;display:flex;align-items:center;gap:10px;padding:8px max(16px,calc(50vw - 520px));--claude-color:#fff;--claude-background:transparent}
-header b{font-weight:850;font-stretch:80%;font-size:21px;margin-right:auto}
-.wrap{max-width:1072px;margin:auto;padding:0 16px}main{padding-bottom:110px}.sec{padding-block:32px;display:grid;gap:16px}
-nav{position:fixed;inset:auto 0 0;background:var(--blk);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:4}
-nav a{flex:1;max-width:170px;min-height:48px;display:grid;place-items:center;color:#d9cfbf;text-decoration:none;font-weight:650;border-radius:8px}nav a[aria-current]{background:var(--yel);color:var(--blk)}
-.yel{background:var(--yel);color:var(--blk)}.yel .soft{color:#4d3f0b}
-#demo{background:var(--blk);color:#fff;border-top:1px solid #463c36}#demo .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:8px}#demo p{flex:1 1 220px}#demo button{background:#fff;color:var(--blk);min-height:44px;padding-block:8px}
-.hero{display:grid;gap:8px 32px;padding-block:22px 26px}.hero h1{font-size:clamp(38px,11vw,68px)}
-#house svg{display:block;width:100%;max-height:44vh}
-.cta{display:grid;gap:10px;margin-top:18px}.cta .red{min-height:66px;font-size:21px}
-.row{display:flex;flex-wrap:wrap;gap:10px}.row>*{flex:1 1 150px}
-.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}.days i{height:34px;border-radius:4px;background:var(--line);opacity:.55}.days .ok{background:var(--ink);opacity:1}.days .slip{background:var(--red);opacity:1}
-.card{background:var(--card);border-radius:12px;padding:18px;display:grid;gap:10px;align-content:start}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
-label{font-weight:650;display:grid;gap:6px}.check{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500}.check input{width:24px;height:24px;accent-color:var(--red);flex:none}
-input[type=text],input[type=tel],input[type=number],textarea{font:17px/1.4 Archivo,sans-serif;width:100%;min-height:50px;padding:11px 13px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}textarea{min-height:120px;resize:vertical}
-audio{width:100%}.pre{white-space:pre-wrap;overflow-wrap:anywhere}
-.say{border-top:2px solid var(--line);padding-top:10px}.say b{display:block}
-dialog{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--blk);color:#fff}dialog .in{max-width:620px;margin:auto;padding:18px 18px 48px;display:grid;gap:20px;min-height:100%;align-content:start}
-dialog h2{font-size:clamp(32px,8.5vw,46px)}dialog .line{box-shadow:inset 0 0 0 2px #ffffff66}dialog .soft{color:#d9cfbf}dialog .card{background:#2b2320}dialog input,dialog textarea{background:#fff!important;color:var(--blk)!important}dialog .y{background:var(--yel);color:var(--blk)}dialog a:not(.btn){color:var(--yel)}
-.amt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.amt button{background:#fff;color:var(--blk);min-height:64px;font-size:22px}
-.clock{font-size:clamp(76px,24vw,132px);font-variant-numeric:tabular-nums;color:var(--yel)}.prog{height:14px;border-radius:7px;background:#ffffff2b;overflow:hidden}.prog i{display:block;height:100%;background:var(--yel)}
-.x{justify-self:end}#toast{position:fixed;left:16px;right:16px;bottom:86px;max-width:460px;margin:auto;background:var(--blk);color:#fff;padding:13px 16px;border-radius:8px;box-shadow:0 0 0 2px #ffffff40;z-index:9;display:flex;gap:12px;align-items:center;justify-content:space-between}#toast button{background:var(--yel);color:var(--blk);min-height:44px}
-#shareImg{height:min(60vh,600px);margin:auto;border-radius:12px;max-width:100%}
-@media(min-width:760px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;padding-block:36px}#house{order:2}#house svg{max-height:none}}
-@media(prefers-reduced-motion:no-preference){#house .new{animation:drop .9s ease-in}@keyframes drop{from{transform:translateY(-90px)}}}
+button,.btn{font:680 17px/1.2 Archivo,sans-serif;min-height:54px;padding:14px 22px;border:0;border-radius:27px;cursor:pointer;background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center;text-decoration:none;transition:transform .12s}
+button:active{transform:scale(.98)}.red{background:var(--red);color:#fff}.ink{background:var(--ink);color:var(--bg)}.text{background:none;padding-inline:8px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+button:disabled{opacity:.6;cursor:default}:focus-visible{outline:3px solid currentColor;outline-offset:3px}.red:focus-visible{outline-color:var(--blk)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{background:var(--yel);color:var(--blk);display:flex;align-items:center;gap:10px;padding:10px max(20px,calc(50vw - 520px));--claude-color:#1a1412;--claude-background:transparent}
+header b{font-weight:800;font-stretch:88%;font-size:19px;margin-right:auto}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}main{padding-bottom:112px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:4}
+nav a{flex:1;max-width:150px;min-height:52px;display:grid;place-items:center;align-content:center;gap:2px;color:var(--soft);text-decoration:none;font-size:13px;font-weight:600}nav a[aria-current]{color:var(--link)}
+/* heute */
+.hero{background:var(--yel);color:var(--blk);overflow:clip}.hero .wrap{padding-bottom:52px}
+#demo{display:flex;align-items:center;gap:6px;font-size:15px}#demo button{min-height:44px;padding:8px;color:var(--blk);font-size:15px}
+.fig{font-size:clamp(68px,20vw,124px);font-weight:820;font-stretch:84%;line-height:.95;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.lead{font-size:20px;font-weight:620;margin-top:6px}
+.cas{position:relative;aspect-ratio:1/.85;margin:-6px -20px 0;overflow:hidden}.cas img{position:absolute;inset:auto 0 0;width:100%;height:auto;display:block;-webkit-mask:linear-gradient(90deg,#0000,#000 6% 94%,#0000),linear-gradient(#000 88%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 6% 94%,#0000),linear-gradient(#000 88%,#0000);mask-composite:intersect}
+.hero .red{width:100%;min-height:68px;border-radius:34px;font-size:20px;box-shadow:0 10px 24px -10px #8a0c13}
+.sheet{background:var(--bg);border-radius:28px 28px 0 0;margin-top:-28px;position:relative;padding-top:28px}
+.today{display:grid;gap:16px}.row{display:flex;flex-wrap:wrap;gap:10px}.row>*{flex:1 1 130px}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px}.days i{aspect-ratio:1;border-radius:50%;background:var(--line)}.days .ok{background:var(--ink)}.days .slip{background:none;box-shadow:inset 0 0 0 3px var(--red)}
+.hr{border:0;border-top:1px solid var(--line);margin:26px 0;width:100%}
+/* seiten */
+.page{padding-block:22px 30px;display:grid;gap:20px;max-width:720px}.page h1+p{margin-top:-8px}
+.top{background:var(--yel);color:var(--blk)}.top .page{padding-bottom:54px;gap:16px}.top .soft{color:#54430a}
+.card{background:var(--card);border-radius:22px;padding:20px;display:grid;gap:12px;align-content:start}
+.stack{display:grid;gap:14px}.who{display:flex;align-items:center;gap:14px}.who>div{flex:1}.ava{width:52px;height:52px;flex:none!important;border-radius:50%;background:var(--yel);color:var(--blk);display:grid;place-items:center;font-weight:800;font-size:22px}
+.quote{font-size:19px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}audio{width:100%}
+label{font-weight:620;display:grid;gap:6px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;font-weight:500;cursor:pointer;border-top:1px solid var(--line)}.sw input{appearance:none;width:52px;height:32px;border-radius:16px;background:var(--soft);position:relative;flex:none;margin:0;cursor:pointer;transition:background .15s}.sw input::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}.sw input:checked{background:var(--red)}.sw input:checked::after{left:23px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;margin:0 6px 6px}details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}details>div{padding:0 0 20px;display:grid;gap:10px;max-width:62ch}
+input[type=text],input[type=tel],input[type=number],textarea{font:17px/1.4 Archivo,sans-serif;width:100%;min-height:54px;padding:13px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink)}textarea{min-height:130px;resize:vertical}
+.call{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);padding:18px 0;border-top:1px solid var(--line)}.call div{flex:1}.call b{display:block;font-size:18px}.call .num{font-weight:750;white-space:nowrap;color:var(--link)}
+/* dialog */
+dialog{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--bg);color:var(--ink)}dialog::backdrop{background:var(--bg)}
+dialog.night{--bg:#1a1412;--ink:#fff8e6;--soft:#c4b8aa;--card:#2c2421;--line:#4a3f39;--link:#ffd02e}dialog.day{--bg:#ffd02e;--ink:#1a1412;--soft:#54430a;--card:#ffe58c;--line:#dcae12;--link:#a80f18}
+.in{max-width:560px;margin:auto;padding:14px 20px 44px;display:grid;gap:22px;min-height:100%;align-content:start}.x{justify-self:end;min-height:44px;padding:8px 16px;font-size:15px}
+.amt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.amt button{min-height:76px;border-radius:20px;font-size:22px;padding:8px}
+.ring{position:relative;width:min(270px,68vw);margin:auto}.ring svg{display:block;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:9;stroke:var(--line)}.ring #bar{stroke:var(--yel);stroke-linecap:round}.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}#clock{font-size:clamp(54px,15vw,68px);font-weight:780;font-stretch:86%;line-height:1;font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:16px;right:16px;bottom:92px;max-width:460px;margin:auto;background:#1a1412;color:#fff;padding:10px 12px 10px 20px;min-height:56px;border-radius:28px;box-shadow:0 0 0 1px #ffffff33,0 14px 30px -12px #000;z-index:9;display:flex;gap:12px;align-items:center;justify-content:space-between}#toast button{background:#fff;color:#1a1412;min-height:44px;padding:8px 16px;font-size:15px}
+#shareImg{max-height:58vh;margin:auto;border-radius:20px;max-width:100%}
+@media(min-width:820px){.hero .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:1.3fr 1fr;gap:0 24px;align-items:center;padding-bottom:64px}.cas{grid-column:2;grid-row:1/3;margin:0}.hero .t{align-self:end}.hero .red{align-self:start;margin-top:28px}#home{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}#home .hr{display:none}}
+@media(prefers-reduced-motion:no-preference){.cas .neu{animation:hit .7s both}.cas .alt{animation:weg .7s both}@keyframes hit{0%,25%{opacity:0}40%{opacity:1;transform:translateY(7px)}55%{transform:translateY(-4px)}70%{transform:translateY(2px)}}@keyframes weg{25%{opacity:1}45%,to{opacity:0}}}
+@media(prefers-reduced-motion:reduce){.cas .alt{display:none}*{transition:none!important}}
 </style></head><body>
 <header><b>Das Haus verliert</b><claude-header></claude-header></header>
-<div id="demo" hidden><div class="wrap"><p class="small">Du siehst Beispieldaten.</p><button id="own">Mit meinen Daten starten</button></div></div>
 <main>
-<section id="v-heute">
- <div class="yel"><div class="wrap hero"><div id="house"></div><div>
-  <h1 id="lost"></h1><p id="lostS" style="margin-top:10px"></p>
-  <div class="cta"><button class="red" id="urge">Ich will gerade spielen</button><div class="row"><button id="ok">Heute nicht gespielt</button><button class="line" id="slip">Ich habe gespielt</button></div></div>
- </div></div></div>
- <div class="wrap sec"><div class="row" style="justify-content:space-between;align-items:end"><h2 id="dT"></h2><button class="line" id="share" style="flex:0 1 210px">Als Bild teilen</button></div><div class="days" id="days" role="img"></div><p class="soft">Ein Rückfall löscht hier nichts. Jede Wette, die du nicht abgegeben hast, bleibt für immer ein Verlust fürs Haus.</p></div>
- <div class="yel"><div class="wrap sec"><h2>Nicht Pech. Geschäftsmodell.</h2><p>So holen sie dich zurück, und das steckt dahinter.</p><div class="grid" id="tricks"></div></div></div>
+<section id="v-heute"><div class="hero"><div class="wrap">
+ <div class="t"><div id="demo" hidden><span>Beispieldaten.</span><button class="text" id="own">Selbst starten</button></div><h1 style="font-size:inherit;letter-spacing:0"><span class="fig" id="fig" style="display:block"></span><span class="lead" id="lead" style="display:block"></span></h1></div>
+ <div class="cas" id="cas"></div><button class="red" id="urge">Ich will gerade spielen</button></div></div>
+ <div class="sheet"><div class="wrap" id="home"><div class="today" id="today"></div><hr class="hr"><div class="today"><h2 id="dT"></h2><div class="days" id="days" role="img"></div><p class="soft small">Ein Rückfall löscht hier nichts.</p><button id="share">Fortschritt als Bild</button></div></div></div>
 </section>
-<section id="v-danach" hidden><div class="yel"><div class="wrap sec"><h2 style="font-size:clamp(34px,9vw,54px)">Die Nachricht von danach</h2><p style="max-width:58ch">Direkt nach einem Verlust weißt du genau, warum du aufhören willst. Beim nächsten Druck ist das weg. Halt es fest: Wenn du wieder spielen willst, hörst du zuerst dich selbst.</p><div class="row"><button class="red" data-rec="ich">Nachricht an mich</button><button data-rec="du">Nachricht von meiner Vertrauensperson</button></div></div></div><div class="wrap sec"><div class="grid" id="msgs"></div></div></section>
-<section id="v-zwei" hidden><div class="yel"><div class="wrap sec"><h2 style="font-size:clamp(34px,9vw,54px)">Zu zweit gegen das Haus</h2><p style="max-width:58ch">Such dir einen Menschen, dem du vertraust. Du entscheidest, was er sieht, und kannst es jederzeit ändern.</p></div></div>
- <div class="wrap sec"><div class="grid"><div class="card"><h3>Deine Vertrauensperson</h3><label>Name<input type="text" id="tName" maxlength="40" autocomplete="off"></label><label>Telefon<input type="tel" id="tTel" maxlength="24" autocomplete="off"></label><div id="shares"></div></div>
- <div class="card"><h3>Das würde <span id="pN"></span> sehen</h3><div id="preview" class="pre"></div><p class="small soft">Testversion: Es wird noch nichts automatisch gesendet. Anrufen musst du selbst.</p></div></div>
- <h2 style="margin-top:16px">Für dich als Vertrauensperson</h2><div class="grid" id="guide"></div></div></section>
-<section id="v-hilfe" hidden><div class="yel"><div class="wrap sec"><h2 style="font-size:clamp(34px,9vw,54px)">Sofort mit einem Menschen reden</h2><p>Kostenlos und anonym.</p></div></div><div class="wrap sec"><div class="grid" id="help"></div>
- <p class="soft small" style="max-width:66ch">Das Haus verliert ist ein Begleiter und ersetzt keine Beratung oder Therapie. Dieser Prototyp wurde noch nicht von einer Suchtberatung geprüft. Deine Einträge und Aufnahmen bleiben in diesem Browser auf diesem Gerät.</p><div><button class="line" id="wipe">Alle meine Daten löschen</button></div></div></section>
+<section id="v-danach" hidden><div class="top"><div class="wrap"><div class="page"><h1>Die Nachricht von danach</h1><p>Nach einem Verlust weißt du genau, warum du aufhören willst. Halt es fest. Beim nächsten Druck hörst du zuerst dich selbst.</p><button class="red" data-rec="ich">Nachricht an mich aufnehmen</button></div></div></div>
+ <div class="sheet"><div class="wrap"><div class="stack" style="max-width:680px"><div id="msgs" class="stack"></div><button data-rec="du" id="recDu"></button></div></div></div></section>
+<section id="v-zwei" hidden><div class="top"><div class="wrap"><div class="page"><h1>Zu zweit gegen das Haus</h1><p>Ein Mensch, dem du vertraust. Du entscheidest, was er sieht.</p></div></div></div>
+ <div class="sheet"><div class="wrap"><div class="stack" style="max-width:680px;gap:30px"><div class="card" id="person"></div><div><h2 style="margin-bottom:12px">Was du teilst</h2><div id="shares"></div><p class="soft small" style="margin-top:6px">Testversion: Es wird noch nichts automatisch gesendet.</p></div><div><h2 style="margin-bottom:12px">Welche Worte helfen</h2><p class="soft" style="margin-bottom:12px">Für deine Vertrauensperson.</p><div id="guide"></div></div></div></div></div></section>
+<section id="v-hilfe" hidden><div class="top"><div class="wrap"><div class="page"><h1>Rede jetzt mit einem Menschen</h1><p>Kostenlos und anonym.</p></div></div></div>
+ <div class="sheet"><div class="wrap"><div class="stack" style="max-width:680px;gap:30px"><div id="help"></div><div><h2 style="margin-bottom:12px">So holen sie dich zurück</h2><div id="tricks"></div></div>
+ <div class="stack"><p class="soft small">Ein Begleiter, kein Ersatz für Beratung oder Therapie. Dieser Prototyp wurde noch nicht von einer Suchtberatung geprüft. Einträge und Aufnahmen bleiben in diesem Browser auf diesem Gerät.</p><button class="text" id="wipe" style="justify-self:start">Alle meine Daten löschen</button></div></div></div></div></section>
 </main>
-<nav aria-label="Bereiche"><a href="#heute">Heute</a><a href="#danach">Danach</a><a href="#zwei">Zu zweit</a><a href="#hilfe">Hilfe</a></nav>
+<nav aria-label="Bereiche"><a href="#heute"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Heute</a><a href="#danach"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Danach</a><a href="#zwei"><svg class="i" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 6.500-6s6.500 2 6.500 6M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.500.8 4 2.700 4 5.500"/></svg>Zu zweit</a><a href="#hilfe"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1.500 1.500 0 0 1-1.500 1.500C10.500 20.500 3.500 13.500 3.500 5.500A1.500 1.500 0 0 1 5 4z"/></svg>Hilfe</a></nav>
 <dialog id="dlg" aria-label="Das Haus verliert"><div class="in" id="in"></div></dialog>
 <div id="toast" role="status" hidden><span></span><button hidden>Rückgängig</button></div>
 <script src="app.js"></script></body></html>
