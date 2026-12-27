@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kellergold</title>
+<meta name="claude:search" content="Kellergold is a German-language app for finding sellable things at home. A person films a room or picks photos, Claude spots the items, estimates used prices in euros and writes the classified ads, answers buyers and tracks sales. Aubergine and orange look with an illustrated cellar shelf and price tags. Also: resale value scanner, flea market price checker, declutter and sell helper.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--wine:#4a1733;--deep:#330e23;--tag:#ff6a3d;--blush:#ffe1d8;
+--bg:light-dark(#fff,#1f0a16);--ink:light-dark(#2d0c1f,#ffeee8);--soft:light-dark(#76556a,#cfa9bc);--card:light-dark(#fff1ec,#35152a);--line:light-dark(#edd3cb,#553046);--link:light-dark(#a8330d,#ff9b7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num,.logo{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}a{color:var(--link)}[hidden]{display:none!important}
+button,.btn{font:600 16px/1.2 Figtree,sans-serif;min-height:48px;padding:12px 18px;border:0;border-radius:14px;cursor:pointer;background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.go{background:var(--tag);color:var(--deep);font-weight:700}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--tag);outline-offset:3px}
+.go:focus-visible{outline-color:currentColor}
+header{background:var(--wine);color:#fff;display:flex;align-items:center;gap:8px;padding:8px max(16px,calc(50vw - 540px));--claude-color:#fff;--claude-background:transparent}
+.logo{font-size:22px;margin-right:auto}
+main{padding-bottom:96px}
+.wrap{max-width:1112px;margin:auto;padding:0 16px}
+nav{position:fixed;inset:auto 0 0;background:var(--wine);display:flex;justify-content:center;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav a{color:#eac9d8;text-decoration:none;font-weight:600;flex:1;max-width:180px;min-height:46px;display:grid;place-items:center;border-radius:12px}
+nav a[aria-current]{background:#ffffff1f;color:#fff}
+/* scan */
+.hero{background:var(--wine);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-block:14px 30px}
+.hero h1{font-size:clamp(34px,7.5vw,52px)}
+.hero p{color:#f3d6e2;max-width:46ch;margin-top:10px}
+#shelf svg{border-radius:20px;display:block;width:100%;height:auto;max-height:46vh}
+.places{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:18px 0}
+.places legend{padding:0;margin-bottom:8px;font-weight:600}
+.places input{position:absolute;opacity:0}
+.places span{display:grid;place-items:center;min-height:44px;padding:0 15px;border-radius:22px;background:#ffffff1c;cursor:pointer;font-weight:500}
+.places input:checked+span{background:var(--blush);color:var(--deep);font-weight:700}
+.places input:focus-visible+span{outline:3px solid var(--tag);outline-offset:2px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.cta .go{flex:1 1 230px;min-height:58px;font-size:18px}
+.cta .ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff55;flex:1 1 160px}
+.small{font-size:14px}.hero .small{color:#e0b6c8;margin-top:14px}
+.tips{padding-block:32px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tips h3{font-size:20px;margin-bottom:6px}.tips p{color:var(--soft)}
+/* live */
+#live{background:var(--wine);color:#fff;min-height:100%}
+#live .wrap{padding-block:24px 40px}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px 0}
+.strip img{height:150px;border-radius:12px;scroll-snap-align:start;flex:none;animation:look 2.4s infinite}
+@keyframes look{50%{opacity:.55}}
+.count{font-size:clamp(52px,16vw,96px);color:var(--tag);font-variant-numeric:tabular-nums}
+.found{list-style:none;padding:0;margin:18px 0}.found li{display:flex;gap:12px;align-items:center;padding:8px 0;animation:pop .35s}
+.found img{width:52px;height:52px;object-fit:cover;border-radius:10px;background:var(--blush)}.found b{margin-left:auto;white-space:nowrap}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+/* finds */
+.sum{background:var(--tag);color:var(--deep)}
+.sum .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.sum h1{font-size:clamp(38px,10.5vw,68px);font-variant-numeric:tabular-nums}
+.sum button{background:var(--deep);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:18px}
+.bar input{flex:1 1 180px}.bar select{flex:1 1 150px}.bar button{flex:1 1 170px;padding-inline:10px}@media(min-width:800px){.bar select,.bar button{flex:0 1 230px}}
+input[type=text],input[type=search],input[type=number],select,textarea{font:16px/1.4 Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px;width:100%}
+textarea{resize:vertical;min-height:90px}
+.grid{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.item{width:100%;display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:10px;text-align:left;background:var(--card);border-radius:18px;font-weight:500;align-items:center;justify-content:stretch}
+.item img{width:104px;height:104px;object-fit:cover;border-radius:12px;background:var(--blush)}
+.item b{display:block;font-weight:700;overflow-wrap:anywhere}.item .num{font-size:24px;margin:6px 0 4px}
+.item small{font-size:14px;color:var(--soft);display:block}
+.empty{padding:48px 0;text-align:center;display:grid;gap:14px;justify-items:center}.empty h2{font-size:28px}
+/* sheet */
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(680px,100%);max-width:100%;height:100%;max-height:100%;margin:0 0 0 auto;overscroll-behavior:contain}
+dialog::backdrop{background:#1f0a16b3}
+.top{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;gap:8px;padding:10px 16px;z-index:2}
+.sheet{padding:0 16px 48px;display:grid;gap:26px}
+.pic{width:100%;height:min(38vh,320px);object-fit:contain;background:var(--card);border-radius:18px}
+.sheet h2{font-size:28px;overflow-wrap:anywhere}.sheet h3{font-size:20px;margin-bottom:10px}
+.price{font-size:54px}
+input[type=range]{width:100%;height:44px;accent-color:var(--tag);margin:0}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.row>*{flex:1 1 150px}
+.box{background:var(--card);border-radius:18px;padding:16px}
+.box button:not(.go){background:var(--bg);box-shadow:inset 0 0 0 2px var(--line)}
+.box label,.lab{display:block;font-weight:600;margin:10px 0 5px}
+.stack{display:grid;gap:10px}.warn{background:var(--tag);color:var(--deep);border-radius:12px;padding:12px;font-weight:600}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}.soft{color:var(--soft)}
+#shareImg{display:block;height:min(62vh,620px);margin:auto;border-radius:18px}
+#toast{position:fixed;left:16px;right:16px;bottom:84px;margin:auto;max-width:460px;background:var(--deep);color:#fff;border-radius:14px;padding:12px 16px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 0 0 2px #ffffff30}
+#toast button{background:var(--tag);color:var(--deep);min-height:44px}
+.kasse{background:var(--wine);color:#fff}.kasse .wrap{padding-block:28px}.kasse h1{font-size:clamp(48px,14vw,92px);color:var(--tag)}
+.track{height:18px;border-radius:9px;background:#ffffff26;margin:18px 0 8px;overflow:hidden}.track i{display:block;height:100%;background:var(--blush)}
+@media(min-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;padding-block:36px}#shelf{order:2}#shelf svg{max-height:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><span class="logo">Kellergold</span><claude-header></claude-header></header>
+<main>
+<section id="v-scan">
+ <div class="hero"><div class="wrap">
+  <div id="shelf"></div>
+  <div><h1>Film deinen Keller. Finde das Geld darin.</h1>
+  <p>Einmal langsam durch den Raum filmen. Die KI erkennt, was sich verkaufen lässt, schätzt den Preis und schreibt dir die Anzeigen.</p>
+  <fieldset class="places" id="places"><legend>Wo suchst du?</legend></fieldset>
+  <div class="cta"><button class="go" id="film">Video oder Fotos scannen</button><button class="ghost" id="demo">Beispiel ansehen</button></div>
+  <input type="file" id="file" accept="video/*,image/*" multiple hidden>
+  <p class="small" id="note">Deine Bilder gehen zur Auswertung an Claude. Funde und Vorschaubilder werden nur auf diesem Gerät gespeichert. Die Preise im Regal sind Beispiele.</p></div>
+ </div></div>
+ <div class="wrap tips">
+  <div><h3>Langsam schwenken</h3><p>20 bis 60 Sekunden reichen. Bleib bei jedem Regal kurz stehen.</p></div>
+  <div><h3>Licht an, Kisten auf</h3><p>Was die Kamera nicht sieht, kann niemand schätzen. Marken und Typenschilder zeigen hilft am meisten.</p></div>
+  <div><h3>Erst schätzen, dann prüfen</h3><p>Bei jedem Fund kannst du den Preis im Netz nachprüfen lassen, bevor du ihn anbietest.</p></div>
+ </div>
+</section>
+<section id="live" hidden><div class="wrap">
+ <h1 id="liveT" aria-live="polite">Video wird gelesen</h1>
+ <div class="strip" id="strip" tabindex="0" aria-label="Ausgewählte Bilder"></div>
+ <div class="num count" id="count">0 €</div><p id="liveN">Noch nichts gefunden</p>
+ <ul class="found" id="found"></ul>
+ <button id="stop">Scan beenden</button>
+</div></section>
+<section id="v-funde" hidden>
+ <div class="sum"><div class="wrap"><div><p id="sumL"></p><h1 id="sumH"></h1><p id="sumS"></p></div><button id="share">Fund teilen</button></div></div>
+ <div class="wrap"><div class="bar" id="tools"><input type="search" id="q" placeholder="Funde durchsuchen" aria-label="Funde durchsuchen">
+ <select id="sort" aria-label="Sortieren"><option value="wert">Wert zuerst</option><option value="neu">Neueste zuerst</option><option value="offen">Ohne Anzeige zuerst</option></select>
+ <button id="all" class="go">Alle Anzeigen schreiben</button></div>
+ <ul class="grid" id="grid"></ul><div class="empty" id="empty"></div></div>
+</section>
+<section id="v-kasse" hidden><div class="kasse"><div class="wrap"><p>Verkauft für</p><h1 id="kH"></h1><div class="track"><i id="kB"></i></div><p id="kS"></p></div></div>
+ <div class="wrap" style="padding-top:22px"><ul class="grid" id="kGrid"></ul><p class="soft small" style="margin-top:24px;max-width:65ch">Gut zu wissen: Verkaufsplattformen melden dich ab 30 Verkäufen oder mehr als 2.000 € im Jahr ans Bundeszentralamt für Steuern. Das heißt nicht automatisch, dass du Steuern zahlen musst.</p></div>
+</section>
+</main>
+<nav aria-label="Bereiche"><a href="#scan">Scannen</a><a href="#funde">Funde</a><a href="#kasse">Kasse</a></nav>
+<dialog id="sheet" aria-label="Fund"><div class="top"><button id="close">Schließen</button><button id="del">Löschen</button></div><div class="sheet" id="body"></div></dialog>
+<dialog id="shareD" aria-label="Fund teilen"><div class="top"><button id="closeS">Schließen</button></div><div class="sheet"><img id="shareImg" alt="Bild zum Teilen mit dem geschätzten Wert deiner Funde"><p class="soft">Auf dem Handy: Bild lange drücken und sichern.</p><button class="go" id="saveImg" hidden>Bild speichern</button></div></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>Rückgängig</button></div>
+<input type="file" id="more" accept="image/*" multiple hidden>
+<script src="app.js"></script>
+</body></html>
